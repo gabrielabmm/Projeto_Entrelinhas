@@ -21,7 +21,7 @@ Transversais: autenticação, perfil, integração, sincronização, normalizaç
 ## Limites
 Sem juiz online, compilador, submissão própria, competições oficiais, chatbot, app nativo ou monetização inicial. Codeforces e AtCoder priorizados; outros futuros.
 ## Entregas
-MVP: autenticação, Codeforces, histórico, Trajetória e Diário com classificação inicial de erros. v0.2: AtCoder (condicionado), habilidades, recomendações e revisão. v0.3: social. v1.0: retrospectiva, consolidação e lançamento.
+O MVP inclui autenticação, Codeforces, histórico, análise de acertos e erros por assunto, recência de revisões registradas e Diário com reflexão guiada. A v0.2 prevê AtCoder (condicionado), habilidades, recomendações e revisão espaçada adaptativa. A v0.3 prevê as funções sociais. A v1.0 inclui retrospectiva, consolidação e lançamento.
 ## Princípios
 Progresso acima de performance; aprendizagem acima de números; acessibilidade; transparência; privacidade por padrão; autonomia; gratuidade; gamificação saudável. WCAG 2.2 AA como meta: teclado, contraste, leitores de tela, alternativas textuais a gráficos, movimento reduzido, sem dependência exclusiva de cores, metas flexíveis e social opcional.
 ## Indicadores

@@ -10,4 +10,37 @@ Seu diário de evolução em programação competitiva. Projeto pessoal web, gra
 - [Roadmap](ROADMAP.md)
 - [POC01](poc/01-codeforces/README.md)
 
-Status: planejamento e experimentação. Nenhum produto final implementado. Licença a definir; repositório público não implica licença open source.
+## Rodar a fundação local no Windows
+
+Use JDK 21, Node.js com npm e Docker Desktop em execução. A partir da raiz do repositório, gere uma senha local se o arquivo de configuração ainda não existir e inicie o PostgreSQL:
+
+```powershell
+if (-not (Test-Path .env)) {
+    $senha = [guid]::NewGuid().ToString('N')
+    Set-Content -LiteralPath .env -Value "POSTGRES_PASSWORD=$senha" -Encoding ascii
+}
+docker compose up -d --wait postgres
+```
+
+O Compose lê a senha do arquivo `.env`, que o Git ignora. Use a mesma senha enquanto estiver usando o volume existente.
+
+Em um terminal na raiz, inicie o backend:
+
+```powershell
+Set-Location backend
+.\mvnw.cmd spring-boot:run
+```
+
+Em outro terminal na raiz, inicie o frontend:
+
+```powershell
+Set-Location frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+Abra `http://127.0.0.1:5173` e clique em **Verificar conexão local**. O Vite encaminha `/api/status` ao Spring Boot na porta 8080. O backend consulta o PostgreSQL na porta 5432. Essa tela verifica a infraestrutura local.
+
+Para rodar as verificações, use `.\mvnw.cmd test` em `backend` e `npm.cmd run build` em `frontend`. Para parar, use **Ctrl+C** nos dois terminais e `docker compose stop postgres` na raiz. O volume mantém os dados locais.
+
+Status: fundação local disponível. Licença a definir; repositório público não implica licença open source.

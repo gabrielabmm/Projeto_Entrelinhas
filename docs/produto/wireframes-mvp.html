@@ -1,0 +1,198 @@
+<div id="entrelinhas-wireframes" lang="pt-BR">
+  <div class="wf-controls">
+    <label>Tela
+      <select data-screen>
+        <option value="trajetoria">Trajetória</option><option value="entrada" selected>Entrar ou criar conta</option>
+        <option value="vinculo">Vincular Codeforces</option><option value="diario">Diário do problema</option>
+        <option value="conta">Conta</option>
+      </select>
+    </label>
+    <label>Formato
+      <select data-width><option value="desktop">Desktop</option><option value="celular">Celular</option></select>
+    </label>
+    <label data-state-label>Estado <select data-state></select></label>
+  </div>
+  <div class="wf-app" data-layout="desktop">
+    <header><strong>Entrelinhas</strong><nav data-nav aria-label="Navegação do MVP"><span data-nav-item="trajetoria">Trajetória</span><span data-nav-item="conta">Conta</span></nav></header>
+    <div class="wf-content" data-content aria-live="polite"></div>
+  </div>
+  <template data-view="entrada">
+    <div class="wf-login">
+      <section class="wf-form">
+        <h2>Entrar no Entrelinhas</h2>
+        <div class="wf-placeholder">Área de autenticação</div>
+        <div class="wf-actions"><span class="wf-primary">Entrar</span><span class="wf-secondary">Criar conta</span></div>
+      </section>
+    </div>
+  </template>
+  <template data-view="vinculo">
+    <div class="wf-striped"><section class="wf-form">
+      <h2>Vincular Codeforces</h2>
+      <p>Informe o nome público do seu perfil.</p>
+      <label>Handle do Codeforces <input value="exemplo" readonly></label>
+      <p data-vinculo-erro hidden>Perfil não encontrado. Confira o handle informado.</p>
+      <div class="wf-actions"><span class="wf-primary">Salvar vínculo</span></div>
+    </section></div>
+  </template>
+  <template data-view="trajetoria">
+    <section>
+      <div class="wf-top">
+        <div><h2>Trajetória</h2><p>Até 100 submissões recentes por importação.</p></div>
+        <span class="wf-primary" data-import>Importar submissões</span>
+      </div>
+      <div class="wf-note">
+        <p data-message></p><small data-last></small>
+      </div>
+      <dl class="wf-counts" data-history>
+        <div><dt>Tentativas</dt><dd>4</dd></div>
+        <div><dt>Problemas tentados</dt><dd>2</dd></div>
+        <div><dt>Problemas resolvidos</dt><dd>1</dd></div>
+      </dl>
+      <section data-history aria-label="Tentativas importadas">
+        <h3>Tentativas</h3><p>Período salvo: 29/11 a 01/12/2026</p>
+        <ul class="wf-attempts">
+          <li><div><strong>Soma de pares</strong><small>01/12/2026 · Aceita</small></div><span class="wf-secondary">Abrir Diário</span></li>
+          <li><div><strong>Problema não identificado</strong><small>01/12/2026 · Aceita</small></div><small>Diário indisponível: referência ausente.</small></li>
+          <li><div><strong>Soma de pares</strong><small>30/11/2026 · Resposta incorreta</small></div><span class="wf-secondary">Abrir Diário</span></li>
+          <li><div><strong>Sequência crescente</strong><small>29/11/2026 · Limite de tempo</small></div><span class="wf-secondary">Abrir Diário</span></li>
+        </ul>
+      </section>
+    </section>
+  </template>
+  <template data-view="diario">
+    <span class="wf-secondary">‹ Voltar à Trajetória</span>
+    <section class="wf-paper wf-form">
+      <h2>Soma de pares</h2><p>Diário privado do problema</p>
+      <label>Minha reflexão <textarea rows="4" readonly></textarea></label>
+      <label>Causa de erro (opcional) <input readonly></label>
+      <div class="wf-actions"><span class="wf-primary">Salvar reflexão</span></div>
+      <p class="wf-note" data-saved hidden>Reflexão salva.</p>
+    </section>
+  </template>
+  <template data-view="conta">
+    <section class="wf-form">
+      <h2>Conta</h2>
+      <dl><dt>Handle do Codeforces</dt><dd>exemplo</dd></dl>
+      <div class="wf-actions"><span class="wf-secondary">Sair</span><span class="wf-secondary">Excluir conta</span></div>
+      <section class="wf-note" data-delete hidden>
+        <h3>Excluir conta?</h3>
+        <p>O vínculo, o histórico de importações e as reflexões serão excluídos. Sua sessão será encerrada.</p>
+        <div class="wf-actions"><span class="wf-secondary">Cancelar</span><span class="wf-primary">Confirmar exclusão</span></div>
+      </section>
+    </section>
+  </template>
+</div>
+<style>
+  #entrelinhas-wireframes { font: 1rem/1.45 system-ui, sans-serif; color: inherit; }
+  #entrelinhas-wireframes [hidden] { display: none !important; }
+  #entrelinhas-wireframes .wf-controls { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: .75rem; }
+  #entrelinhas-wireframes label { display: grid; gap: .25rem; }
+  #entrelinhas-wireframes select { font: inherit; padding: .25rem; }
+  #entrelinhas-wireframes .wf-app {
+    --creme: #faf5e9; --espresso: #3e2723; --azul: #dbe8ee; --manteiga: #ffedaa; --linha: #9a8277;
+    background: var(--creme); color: var(--espresso); border: 1px solid var(--linha); margin-inline: auto;
+    container-type: inline-size;
+  }
+  #entrelinhas-wireframes [data-layout="celular"] { max-width: 360px; }
+  #entrelinhas-wireframes header, #entrelinhas-wireframes nav, #entrelinhas-wireframes .wf-top,
+  #entrelinhas-wireframes .wf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+  #entrelinhas-wireframes header, #entrelinhas-wireframes .wf-top { justify-content: space-between; }
+  #entrelinhas-wireframes header { padding: .7rem clamp(.75rem, 4cqw, 2rem); border-bottom: 1px solid var(--linha); }
+  #entrelinhas-wireframes header strong, #entrelinhas-wireframes h2, #entrelinhas-wireframes h3 { font-family: Georgia, serif; }
+  #entrelinhas-wireframes nav span[aria-current] { text-decoration: underline; text-underline-offset: .22em; }
+  #entrelinhas-wireframes .wf-content { padding: clamp(.75rem, 4cqw, 2rem); }
+  #entrelinhas-wireframes h2, #entrelinhas-wireframes h3, #entrelinhas-wireframes p, #entrelinhas-wireframes dd { margin: 0; }
+  #entrelinhas-wireframes .wf-form { display: grid; gap: .85rem; max-width: 480px; margin-inline: auto; }
+  #entrelinhas-wireframes .wf-placeholder { border: 1px dashed var(--linha); padding: .6rem; }
+  #entrelinhas-wireframes .wf-login {
+    --faixa: clamp(1.5rem, 4cqw, 3.25rem);
+    padding: clamp(2rem, 9cqw, 5rem) clamp(.85rem, 8cqw, 4rem);
+    background-color: #e1cfad;
+    background-image: repeating-linear-gradient(
+      90deg,
+      #e1cfad 0 var(--faixa),
+      #b7d2df var(--faixa) calc(var(--faixa) * 1.48)
+    );
+  }
+  #entrelinhas-wireframes .wf-login > section {
+    max-width: 400px;
+    padding: clamp(1rem, 4cqw, 2rem);
+    background: var(--creme);
+    border: 1px solid var(--linha);
+    box-shadow: 0 .25rem .75rem #3e272319;
+  }
+  #entrelinhas-wireframes .wf-login h2 { text-align: center; }
+  #entrelinhas-wireframes .wf-login .wf-actions { justify-content: center; }
+  #entrelinhas-wireframes .wf-striped { background: repeating-linear-gradient(90deg,var(--azul) 0 12px,var(--creme) 12px 24px); padding: clamp(.75rem, 4cqw, 2rem); }
+  #entrelinhas-wireframes .wf-striped > section, #entrelinhas-wireframes .wf-paper { padding: 1rem; background: var(--creme); border: 1px solid var(--linha); }
+  #entrelinhas-wireframes .wf-paper { border-top: .45rem solid var(--azul); margin-top: .75rem; }
+  #entrelinhas-wireframes input, #entrelinhas-wireframes textarea { min-width: 0; font: inherit; padding: .5rem; border: 1px solid var(--linha); color: inherit; background: #fffdf7; }
+  #entrelinhas-wireframes .wf-primary, #entrelinhas-wireframes .wf-secondary { display: inline-block; padding: .4rem .65rem; border: 1px solid var(--espresso); border-radius: .15rem; }
+  #entrelinhas-wireframes .wf-primary { background: var(--espresso); color: var(--creme); }
+  #entrelinhas-wireframes .wf-note { background: var(--azul); padding: .65rem; margin: .75rem 0; }
+  #entrelinhas-wireframes .wf-note h3 { margin-bottom: .35rem; }
+  #entrelinhas-wireframes .wf-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: .75rem 0; }
+  #entrelinhas-wireframes .wf-counts div { padding: .5rem; background: var(--azul); }
+  #entrelinhas-wireframes .wf-counts div:first-child { background: var(--manteiga); }
+  #entrelinhas-wireframes .wf-counts dd { font-size: 1.4rem; }
+  #entrelinhas-wireframes .wf-attempts { padding: 0; list-style: none; margin-bottom: 0; }
+  #entrelinhas-wireframes .wf-attempts li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem .75rem; align-items: center; border-top: 1px solid var(--linha); padding: .55rem 0; }
+  #entrelinhas-wireframes .wf-attempts small { display: block; }
+  @container (max-width: 430px) {
+    #entrelinhas-wireframes .wf-counts { grid-template-columns: 1fr; }
+    #entrelinhas-wireframes .wf-counts div { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+    #entrelinhas-wireframes .wf-attempts li { grid-template-columns: 1fr; justify-items: start; }
+  }
+</style>
+<script>
+(() => {
+  const root = document.getElementById("entrelinhas-wireframes");
+  const screen = root.querySelector("[data-screen]");
+  const width = root.querySelector("[data-width]");
+  const state = root.querySelector("[data-state]");
+  const app = root.querySelector(".wf-app");
+  const content = root.querySelector("[data-content]");
+  const options = {
+    trajetoria: ["Histórico salvo", "Primeira importação", "Em andamento", "Consulta vazia", "Falha com histórico"],
+    vinculo: ["Configuração inicial", "Handle inexistente"],
+    diario: ["Escrever reflexão", "Reflexão salva"],
+    conta: ["Dados da conta", "Confirmar exclusão"]
+  };
+  function render() {
+    const view = screen.value;
+    const index = state.selectedIndex;
+    content.replaceChildren(root.querySelector('[data-view="' + view + '"]').content.cloneNode(true));
+    root.querySelector("[data-nav]").hidden = view === "entrada" || view === "vinculo";
+    for (const item of root.querySelectorAll("[data-nav-item]")) {
+      if (item.dataset.navItem === (view === "diario" ? "trajetoria" : view)) item.setAttribute("aria-current", "page");
+      else item.removeAttribute("aria-current");
+    }
+    if (view === "trajetoria") {
+      const messages = ["Histórico atualizado.", "Nenhuma importação realizada.", "Consultando o Codeforces…",
+        "A consulta foi concluída sem submissões.", "Não foi possível atualizar. O histórico salvo está disponível."];
+      content.querySelector("[data-message]").textContent = messages[index];
+      const hasHistory = index === 0 || index === 4;
+      for (const element of content.querySelectorAll("[data-history]")) element.hidden = !hasHistory;
+      content.querySelector("[data-last]").textContent = hasHistory || index === 3 ? "Última importação bem-sucedida: 01/12/2026" : "";
+      content.querySelector("[data-import]").textContent = index === 2 ? "Importando…" : index === 4 ? "Tentar novamente" : "Importar submissões";
+    } else if (view === "vinculo") {
+      content.querySelector("[data-vinculo-erro]").hidden = index === 0;
+    } else if (view === "diario" && index === 1) {
+      content.querySelector("textarea").value = "Vou conferir as condições de parada com um exemplo pequeno.";
+      content.querySelector("[data-saved]").hidden = false;
+    } else if (view === "conta") {
+      content.querySelector("[data-delete]").hidden = index === 0;
+    }
+  }
+  function changeScreen() {
+    const choices = options[screen.value] || [];
+    state.replaceChildren(...choices.map(label => new Option(label)));
+    root.querySelector("[data-state-label]").hidden = choices.length === 0;
+    render();
+  }
+  screen.addEventListener("change", changeScreen);
+  state.addEventListener("change", render);
+  width.addEventListener("change", () => { app.dataset.layout = width.value; });
+  changeScreen();
+})();
+</script>

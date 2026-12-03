@@ -1,6 +1,6 @@
 # Roadmap — Entrelinhas
 
-Etapa atual: POC01. Qualidade e privacidade são transversais.
+Etapa atual: fundação local validada com React, Spring Boot e PostgreSQL. CI configurada e aguarda a primeira execução no GitHub. GitHub Projects e entrega contínua seguem pendentes. Qualidade e privacidade são transversais.
 
 ## 1 — Concepção
 - [x] Brainstorming
@@ -9,48 +9,57 @@ Etapa atual: POC01. Qualidade e privacidade são transversais.
 - [x] Visão do produto
 - [x] Análise de concorrentes
 - [x] Viabilidade documental
-- [ ] POC01 Codeforces
-- [ ] POC02 AtCoder
-- [ ] POC03 Normalização
-- [ ] POC04 Sincronização
-- [ ] POC05 Algoritmos
-- [ ] Escopo
-- [ ] Priorização
+- [x] POC01 Codeforces ([resultados da validação](poc/01-codeforces/README.md))
+- [x] POC02 AtCoder ([resultados da validação](poc/02-atcoder/README.md))
+- [x] POC03 Normalização ([resultados dos testes locais](poc/03-normalizacao/README.md))
+- [x] POC04 Sincronização ([resultados dos testes locais](poc/04-sincronizacao/README.md))
+- [x] POC05 Algoritmos ([resultados dos testes locais](poc/05-algoritmos/README.md))
+- [x] Escopo e priorização do MVP ([proposta registrada](docs/produto/04-escopo-e-priorizacao-mvp.md))
 
 ## 2 — Requisitos
-- [ ] Requisitos funcionais
-- [ ] Requisitos não funcionais
-- [ ] Regras de negócio
-- [ ] Histórias de usuário
-- [ ] Critérios de aceitação
-- [ ] Backlog
+
+[Requisitos do MVP](docs/produto/05-requisitos-mvp.md)
+
+- [x] Requisitos funcionais
+- [x] Requisitos não funcionais
+- [x] Regras de negócio
+- [x] Histórias de usuário
+- [x] Critérios de aceitação
+- [x] Backlog
 
 ## 3 — UX/UI
-- [ ] Identidade visual
-- [ ] Arquitetura da informação
-- [ ] Fluxos
-- [ ] Design System
-- [ ] Wireframes
-- [ ] Protótipos
+
+[Mapa de telas, fluxos e direção visual do MVP](docs/produto/06-mapa-de-telas-e-fluxos-mvp.md)
+
+- [x] Identidade visual ([paleta e tipografia](docs/produto/07-identidade-visual-e-componentes.md))
+- [x] Arquitetura da informação
+- [x] Fluxos
+- [x] Design System ([componentes e contraste](docs/produto/07-identidade-visual-e-componentes.md))
+- [x] Wireframes ([celular e desktop](docs/produto/wireframes-mvp.html))
+- [x] Protótipos ([protótipo navegável aprovado](docs/produto/prototipo-mvp/index.html))
 
 ## 4 — Arquitetura
-- [ ] Stack
-- [ ] Contexto
-- [ ] Componentes
-- [ ] Modelo de dados
-- [ ] Contratos API
-- [ ] Integração
-- [ ] Segurança
-- [ ] ADRs
+
+[Fluxo de dados e componentes do MVP](docs/arquitetura/01-fluxo-e-componentes.md)
+
+- [x] Stack ([decisão de stack](docs/arquitetura/02-decisao-de-stack.md))
+- [x] Contexto
+- [x] Componentes
+- [x] Modelo de dados ([modelo aprovado](docs/arquitetura/03-modelo-de-dados.md))
+- [x] Contratos API ([contratos aprovados](docs/arquitetura/04-contratos-da-api.md))
+- [x] Integração ([desenho aprovado](docs/arquitetura/05-integracao-codeforces.md))
+- [x] Segurança ([decisão aprovada](docs/arquitetura/06-seguranca-e-autenticacao.md))
+- [x] ADRs ([registro das decisões](docs/arquitetura/07-registro-de-decisoes.md))
 
 ## 5 — Fundação
 - [ ] Repositório
 - [ ] GitHub Projects
-- [ ] Backend
-- [ ] Frontend
-- [ ] PostgreSQL
-- [ ] Docker
-- [ ] CI/CD
+- [x] Backend
+- [x] Frontend
+- [x] PostgreSQL
+- [x] Docker
+- [x] CI ([workflow de compilação e testes](.github/workflows/ci.yml))
+- [ ] CD
 
 ## 6 — MVP
 - [ ] Autenticação
@@ -60,6 +69,8 @@ Etapa atual: POC01. Qualidade e privacidade são transversais.
 - [ ] Trajetória
 - [ ] Diário
 - [ ] Classificação de erros
+- [ ] Análise por assunto, Top 3 de erros e recência das revisões
+- [ ] Reflexão guiada e próximo passo no Diário
 
 ## 7 — Inteligência
 - [ ] AtCoder

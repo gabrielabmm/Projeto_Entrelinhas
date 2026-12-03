@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrelinhas</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="analise.js" defer></script>
+  <script src="prototipo.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <span class="wordmark">Entrelinhas</span>
+    <span class="conexao" data-conexao>Codeforces</span>
+    <nav aria-label="Navegação principal" hidden>
+      <button type="button" data-page="caderno">Diário</button>
+      <button type="button" data-page="trajetoria">Trajetória</button>
+      <button type="button" data-page="conta">Conta</button>
+    </nav>
+    <span class="demo-label">Protótipo · dados fictícios</span>
+  </header>
+  <main id="conteudo"></main>
+
+  <template id="entrada">
+    <div class="listras"><section class="ficha acesso">
+      <p class="sobretitulo">Seu espaço de aprendizado</p>
+      <h1>Entrelinhas</h1>
+      <p class="slogan" data-boas-vindas>Que bom ter você aqui.</p>
+      <p>Use a conta fictícia do Entrelinhas. O perfil público do Codeforces é vinculado depois.</p>
+      <form data-form="acesso">
+        <label for="email-demo">E-mail</label><input id="email-demo" type="email" value="clara@exemplo.com" readonly>
+        <label for="senha-demo">Senha de demonstração</label><input id="senha-demo" type="password" value="demonstracao" readonly>
+        <div data-confirmacao hidden><label for="confirma-demo">Confirmar senha</label><input id="confirma-demo" type="password" value="demonstracao" readonly></div>
+        <button type="submit" class="principal" data-acao-acesso>Entrar no Entrelinhas</button>
+        <button type="button" data-action="alternar-acesso">Criar conta</button>
+      </form>
+      <p class="nota">Protótipo · dados fictícios</p>
+    </section></div>
+  </template>
+
+  <template id="caderno">
+    <section class="pagina caderno">
+      <aside><p class="sobretitulo">Seu caderno de aprendizado</p><h1>Meu<br>diário</h1><p class="slogan">Um registro de cada vez.</p></aside>
+      <div>
+        <section class="ficha frase"><p class="sobretitulo">Uma frase para levar com você</p><p>Nem todo progresso aparece no rating</p></section>
+        <div class="acoes atalhos"><button class="principal" type="button" data-action="nova-nota">Nova anotação</button><button type="button" data-action="semana">Reflexão semanal</button></div>
+        <h2>Histórico</h2>
+        <div class="filtros" aria-label="Tipo de registro">
+          <button type="button" data-filtro="todos">Todos</button>
+          <button type="button" data-filtro="problema">Problemas</button>
+          <button type="button" data-filtro="nota">Anotações</button>
+          <button type="button" data-filtro="semana">Reflexões</button>
+          <label>Assunto <select data-assunto></select></label>
+        </div>
+        <p class="nota" data-registros role="status"></p>
+        <ul class="fichas-historico" data-fichas></ul>
+      </div>
+    </section>
+  </template>
+
+  <template id="registro">
+    <section class="pagina diario">
+      <aside><button class="texto" type="button" data-action="caderno">← Voltar ao Diário</button></aside>
+      <article class="ficha papel">
+        <h1 data-titulo-registro></h1>
+        <p class="mensagem" data-contexto-semana hidden></p>
+        <form data-form="registro">
+          <label for="titulo-nota" data-titulo-nota>Título</label><input id="titulo-nota" name="titulo" maxlength="100">
+          <label for="texto-registro" data-pergunta>Minha anotação</label><textarea id="texto-registro" name="texto" rows="6" required maxlength="4000"></textarea>
+          <div data-proximo hidden><label for="passo-semana">O que vou testar na próxima sessão?</label><textarea id="passo-semana" name="passo" rows="3" maxlength="1000"></textarea></div>
+          <button type="submit" class="principal">Salvar registro</button>
+          <p class="mensagem" role="status" data-registro-salvo hidden></p>
+        </form>
+      </article>
+    </section>
+  </template>
+
+  <template id="vinculo">
+    <section class="ficha acesso">
+      <h1>Seu perfil no Codeforces</h1>
+      <p>Informe o nome público do perfil para vincular suas submissões.</p>
+      <form data-form="vinculo">
+        <label for="handle">Handle do Codeforces</label>
+        <input id="handle" name="handle" value="aprendiz_demo" required autocomplete="off" maxlength="32" aria-describedby="dica-handle erro-handle">
+        <p class="nota" id="dica-handle">Neste protótipo, use <strong>aprendiz_demo</strong>.</p>
+        <p id="erro-handle" class="mensagem erro" role="alert" hidden></p>
+        <button class="principal" type="submit">Salvar vínculo</button>
+      </form>
+    </section>
+  </template>
+
+  <template id="trajetoria">
+    <section class="pagina">
+      <h1>Trajetória</h1>
+      <p class="subtitulo">Seu registro de prática no Codeforces</p>
+      <dl class="contagens">
+        <div><dt>Tentativas</dt><dd data-count="tentativas">0</dd></div>
+        <div><dt>Problemas tentados</dt><dd data-count="tentados">0</dd></div>
+        <div><dt>Problemas resolvidos</dt><dd data-count="resolvidos">0</dd></div>
+      </dl>
+      <div class="importacao">
+        <button class="principal" type="button" data-action="importar">Importar submissões</button>
+        <p class="nota">Até 100 submissões recentes por consulta.</p>
+      </div>
+      <p class="mensagem" role="status" data-status></p>
+      <p class="nota" data-ultima></p>
+      <section class="analise" aria-labelledby="titulo-analise">
+        <h2 id="titulo-analise">Prática por assunto</h2>
+        <p class="nota">Dados do histórico importado. A cobertura pode ser parcial.</p>
+        <h3>Top 3 assuntos com mais erros</h3>
+        <ol data-top></ol>
+        <h3>Últimas revisões</h3>
+        <ul class="fichas-historico revisoes" data-revisoes></ul>
+        <p class="nota" role="status" data-revisao-status></p>
+        <button type="button" data-action="semana">Reflexão semanal</button>
+      </section>
+      <section class="historico" aria-labelledby="titulo-historico" hidden>
+        <h2 id="titulo-historico">Histórico de tentativas</h2>
+        <p class="nota" data-periodo></p>
+        <label>Assunto <select data-assunto></select></label>
+        <ul class="tentativas" data-tentativas></ul>
+      </section>
+      <details class="cenarios">
+        <summary>Cenários da demonstração</summary>
+        <label for="cenario">Resposta da próxima importação</label>
+        <select id="cenario" name="cenario">
+          <option value="normal">Submissões de exemplo</option>
+          <option value="atualizacao">Verdict atualizado e nova submissão</option>
+          <option value="vazio">Consulta sem submissões</option>
+          <option value="falha">Falha de conexão</option>
+        </select>
+      </details>
+    </section>
+  </template>
+
+  <template id="diario">
+    <section class="pagina diario">
+      <aside aria-label="Contexto do problema">
+        <button class="texto" type="button" data-action="voltar">← Voltar à Trajetória</button>
+        <p class="nota" data-contexto></p>
+      </aside>
+      <article class="ficha papel">
+        <h1 data-problema></h1>
+        <p class="nota">Diário privado do problema</p>
+        <form data-form="diario">
+          <label for="reflexao">Minha reflexão</label>
+          <p class="nota">O que se repetiu nas tentativas e o que você quer testar na próxima?</p>
+          <textarea id="reflexao" name="reflexao" rows="7" maxlength="4000" required></textarea>
+          <label for="causa">Causa de erro (opcional)</label>
+          <input id="causa" name="causa" maxlength="160">
+          <label for="passo">Meu próximo passo (opcional)</label>
+          <textarea id="passo" name="passo" rows="2" maxlength="1000"></textarea>
+          <button class="principal" type="submit">Salvar reflexão</button>
+          <p class="mensagem" role="status" data-salvo hidden></p>
+        </form>
+      </article>
+    </section>
+  </template>
+
+  <template id="conta">
+    <section class="pagina conta">
+      <h1>Sua conta</h1>
+      <dl><dt>Handle do Codeforces</dt><dd data-handle></dd></dl>
+      <p class="mensagem">Suas reflexões ficam no espaço da sua conta.</p>
+      <div class="acoes">
+        <button type="button" data-action="sair">Sair</button>
+        <button class="perigo" type="button" data-action="confirmar">Excluir conta</button>
+      </div>
+      <dialog aria-labelledby="titulo-exclusao">
+        <h2 id="titulo-exclusao">Excluir a conta?</h2>
+        <p>O vínculo, o histórico e as reflexões desta demonstração serão removidos, e a sessão será encerrada.</p>
+        <div class="acoes">
+          <button type="button" data-action="cancelar" autofocus>Cancelar</button>
+          <button class="principal perigo" type="button" data-action="excluir">Confirmar exclusão</button>
+        </div>
+      </dialog>
+    </section>
+  </template>
+</body>
+</html>

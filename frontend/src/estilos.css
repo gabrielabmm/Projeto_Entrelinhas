@@ -1,0 +1,18 @@
+:root {
+  font: 1rem/1.5 system-ui, sans-serif;
+  background: #faf5e9;
+  color: #3e2723;
+}
+
+body { margin: 0; }
+main { max-width: 36rem; margin: 4rem auto; padding: 0 1rem; }
+h1 { margin: 0; font: 2.5rem Georgia, serif; }
+button {
+  min-height: 44px;
+  padding: .55rem .8rem;
+  font: inherit;
+  background: #3e2723;
+  color: #faf5e9;
+  border: 1px solid #3e2723;
+}
+button:focus-visible { outline: 3px solid #305d72; outline-offset: 3px; }
