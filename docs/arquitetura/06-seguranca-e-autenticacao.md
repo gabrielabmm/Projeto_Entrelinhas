@@ -13,8 +13,8 @@ Em produção, interface e API são servidas na mesma origem, via HTTPS. O servi
 | Ação | Interface com a API |
 |---|---|
 | Obter proteção CSRF | `GET /api/v1/csrf` devolve o token que a interface envia no cabeçalho das operações de escrita. A interface obtém um novo token após transições de sessão. |
-| Criar conta | `POST /api/v1/contas` recebe e-mail e senha e inicia a confirmação de e-mail. A resposta pública preserva a privacidade de contas existentes. |
-| Entrar | `POST /api/v1/sessao` recebe e-mail e senha. Uma autenticação bem-sucedida estabelece a sessão. Falhas retornam mensagem genérica. |
+| Criar conta | `POST /api/v1/contas` recebe `email` e `senha` em JSON. O incremento local retorna `202` também para e-mails já cadastrados e preserva a conta existente. O envio da confirmação fica para o incremento de abertura pública. |
+| Entrar | `POST /api/v1/sessao` recebe `email` e `senha` como formulário codificado. Uma autenticação bem-sucedida estabelece a sessão e retorna `204`. Uma falha retorna `401`. |
 | Sair | `DELETE /api/v1/sessao` invalida a sessão atual e limpa o cookie. |
 | Excluir conta | `DELETE /api/v1/conta` exige autenticação recente. A interface solicita uma nova autenticação quando necessário. Depois de concluída a exclusão, todas as sessões da conta são invalidadas. |
 

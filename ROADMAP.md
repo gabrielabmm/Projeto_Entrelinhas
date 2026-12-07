@@ -1,6 +1,6 @@
 # Roadmap — Entrelinhas
 
-Etapa atual: fundação local validada com React, Spring Boot e PostgreSQL. CI configurada e aguarda a primeira execução no GitHub. GitHub Projects e entrega contínua seguem pendentes. Qualidade e privacidade são transversais.
+Etapa atual: cadastro, login e logout implementados para validação local do MVP. Confirmação de e-mail e recuperação de senha seguem pendentes para a abertura pública. Qualidade e privacidade são transversais.
 
 ## 1 — Concepção
 - [x] Brainstorming
@@ -62,7 +62,7 @@ Etapa atual: fundação local validada com React, Spring Boot e PostgreSQL. CI c
 - [ ] CD
 
 ## 6 — MVP
-- [ ] Autenticação
+- [ ] Autenticação (cadastro, login e logout validados localmente)
 - [ ] Codeforces
 - [ ] Sincronização
 - [ ] Histórico

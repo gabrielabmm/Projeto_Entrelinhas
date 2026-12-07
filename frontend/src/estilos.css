@@ -5,7 +5,6 @@
 }
 
 body { margin: 0; }
-main { max-width: 36rem; margin: 4rem auto; padding: 0 1rem; }
 h1 { margin: 0; font: 2.5rem Georgia, serif; }
 button {
   min-height: 44px;
@@ -16,3 +15,23 @@ button {
   border: 1px solid #3e2723;
 }
 button:focus-visible { outline: 3px solid #305d72; outline-offset: 3px; }
+input:focus-visible { outline: 3px solid #305d72; outline-offset: 3px; }
+.fundo-acesso {
+  display: grid;
+  place-items: center;
+  min-height: 90vh;
+  padding: clamp(1rem, 5vw, 3.5rem);
+  background: repeating-linear-gradient(90deg, #b7d2df 0 12.5%, #e1cfad 12.5% 25%);
+}
+.ficha-acesso { box-sizing: border-box; width: min(100%, 36.25rem); padding: clamp(1.1rem, 5vw, 4rem); background: #faf5e9; }
+.ficha-acesso h1 { font-size: clamp(2rem, 5.5vw, 3.4rem); text-decoration: underline #ffedaa .24rem; text-underline-offset: .15em; }
+.sobretitulo { font-size: .75rem; text-transform: uppercase; }
+.saudacao { font: italic clamp(1.3rem, 4vw, 2rem) Georgia, serif; }
+.ficha-acesso form { display: grid; gap: .6rem; }
+.ficha-acesso label { margin-top: .5rem; }
+.ficha-acesso input { min-width: 0; min-height: 44px; box-sizing: border-box; padding: .45rem; font: inherit; border: 1px solid #79665c; background: #fffdf7; color: inherit; }
+.ficha-acesso .secundario { color: #3e2723; background: #fffdf7; }
+.dica { font-size: .875rem; margin: 0; }
+.erro-acesso { padding: .5rem; background: #fae7de; color: #8a302c; }
+.diagnostico { padding: 1rem; }
+.diagnostico summary { margin-bottom: .55rem; }

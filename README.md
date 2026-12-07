@@ -28,7 +28,7 @@ Em um terminal na raiz, inicie o backend:
 
 ```powershell
 Set-Location backend
-.\mvnw.cmd spring-boot:run
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"
 ```
 
 Em outro terminal na raiz, inicie o frontend:
@@ -39,7 +39,9 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Abra `http://127.0.0.1:5173` e clique em **Verificar conexão local**. O Vite encaminha `/api/status` ao Spring Boot na porta 8080. O backend consulta o PostgreSQL na porta 5432. Essa tela verifica a infraestrutura local.
+Abra `http://127.0.0.1:5173`. Clique em **Criar conta**, use um e-mail fictício e uma senha de pelo menos 12 caracteres. Depois, entre com os mesmos dados. Recarregue a página para conferir a sessão e clique em **Sair** para encerrá-la. Este fluxo é para validação local e ainda não envia confirmação de e-mail.
+
+O perfil `local` permite usar o cookie de sessão com o HTTP do computador. Ao iniciar, o Flyway aplica as migrações ao PostgreSQL. Para conferir a infraestrutura separadamente, abra **Diagnóstico local → Verificar conexão local**. O Vite encaminha `/api/status` ao Spring Boot na porta 8080, que consulta o PostgreSQL na porta 5432.
 
 Para rodar as verificações, use `.\mvnw.cmd test` em `backend` e `npm.cmd run build` em `frontend`. Para parar, use **Ctrl+C** nos dois terminais e `docker compose stop postgres` na raiz. O volume mantém os dados locais.
 

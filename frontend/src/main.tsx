@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
+import { Acesso } from "./Acesso";
 import "./estilos.css";
 
-function App() {
+function Diagnostico() {
   const [mensagem, definirMensagem] = useState("");
   const [consultando, definirConsultando] = useState(false);
 
@@ -27,15 +28,14 @@ function App() {
   }
 
   return (
-    <main>
-      <h1>Entrelinhas</h1>
-      <p>Existe aprendizado entre cada tentativa.</p>
+    <details className="diagnostico">
+      <summary>Diagnóstico local</summary>
       <button type="button" disabled={consultando} onClick={verificarConexao}>
         Verificar conexão local
       </button>
       <p role="status">{mensagem}</p>
-    </main>
+    </details>
   );
 }
 
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(<><Acesso /><Diagnostico /></>);
